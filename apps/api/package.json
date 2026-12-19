@@ -4,7 +4,11 @@
   "scripts": {
     "dev": "node --watch --env-file=../../.env -r ts-node/register src/main.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "migrate": "node --env-file=../../.env migrate.cjs",
+    "test": "node --require ts-node/register --test test/*.test.cjs",
+    "seed": "node --env-file=../../.env -r ts-node/register seed.cjs",
+    "test:integration": "node --env-file=../../.env -r ts-node/register --test test/integration/*.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",

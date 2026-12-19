@@ -1,33 +1,47 @@
 # tahr-assignment
 
-Event registration with a first-come, first-served waitlist.
+Event registration with limited seats and a first-come, first-served waitlist.
+The NestJS API includes email/password authentication with console OTPs,
+event management, registration, automatic promotion, organizer dashboards
+and personal registration history. The Next.js frontend is a starter page.
 
-## Local development
+## Run locally
 
-Use Node.js 22.13+ with npm and Docker Compose v2 or newer.
-Run these commands from the repository root.
-
-```sh
-npm install
-cp .env.example .env
-```
-
-Set a local database password in `.env` using `PGPASSWORD` before starting PostgreSQL.
+Use Node.js 22.13+ with npm and Docker Compose v2 or newer. From the root,
+run `npm ci`. For a fresh checkout, copy `.env.example` to `.env`, set a local
+`PGPASSWORD` and keep `NODE_ENV=development` for console OTPs.
 
 ```sh
 npm run db:up
+npm run migrate -w @tahr/api
+npm run seed -w @tahr/api
 npm run dev:api
 ```
 
-In another terminal, run `npm run dev:web`. Open [the web app](http://localhost:3000)
-or check [API health](http://localhost:3001/health). The health endpoint queries
-PostgreSQL and returns HTTP 503 if it cannot connect.
+Open [API health](http://localhost:4000/health). See the [API guide](apps/api/README.md)
+for requests and [design decisions](DECISIONS.md) for the waitlist rules.
+Stop the server with Ctrl+C. Run `npm run db:down` to stop PostgreSQL and keep the data.
 
-Run `npm run build` to build both workspaces. Stop the dev servers with Ctrl+C
-and run `npm run db:down` to stop PostgreSQL while retaining its data.
+## Try the waitlist
 
-## Status
+The development seed creates a two-seat pottery workshop seven days ahead.
+Sign in with `host@example.test` to manage it. Register `ada@example.test`,
+`sam@example.test` and `lee@example.test` in order. All four accounts use the
+local demo password `DemoSeats!42`. Each login also requires its own code
+from the API terminal. Lee should be first in line. Cancel Ada's registration
+and check Lee's registrations again to see the promotion.
 
-The Next.js starter page, NestJS health endpoint and PostgreSQL configuration
-are in place. Authentication, migrations, seed accounts, event management,
-registration and waitlist handling are still pending.
+The seed can be rerun without overwriting existing users or resetting the workshop.
+The workshop ID is `00000000-0000-4000-8000-000000000001`.
+
+## Backend checks
+
+```sh
+npm run build -w @tahr/api
+npm test -w @tahr/api
+npm run test:integration -w @tahr/api
+```
+
+The integration suite needs PostgreSQL and permission to create a temporary
+schema. It runs migrations there, tests competing requests and the event
+lifecycle, and drops only its own schema at the end.
