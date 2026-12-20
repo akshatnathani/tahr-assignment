@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff;
+  --foreground: #20193b;
+  --primary: #5736d9;
+  --primary-foreground: #fff;
+  --accent: #f0edff;
+  --accent-foreground: #38218f;
+  --muted-foreground: #625f73;
+  --border: #e4e1ec;
+  --input: #d7d3e2;
+  --ring: #8064ef;
+  --destructive: #b32438;
+  --radius: 0.65rem;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  h2 {
+    @apply text-2xl font-bold tracking-tight;
+  }
+  label {
+    @apply grid gap-1.5 text-sm font-medium;
+  }
+  form {
+    @apply grid gap-4;
+  }
+  dialog {
+    @apply m-auto max-h-[90dvh] w-[min(32rem,94vw)] rounded-2xl p-6 text-foreground shadow-xl;
+  }
+  dialog::backdrop {
+    background: #1c153d66;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+.wrap {
+  width: min(1080px, 92%);
+  margin-inline: auto;
+}
+.hero {
+  @apply relative flex items-center overflow-hidden rounded-3xl bg-[#e9e4ff] px-[5%];
+  min-height: clamp(205px, 22vw, 255px);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+}
+.concert {
+  position: absolute;
+  width: 52%;
+  bottom: 0;
+  right: 0;
+}
+.event-row {
+  @apply flex w-full items-center gap-5 rounded-xl border py-5 pr-6 text-left transition-colors hover:border-primary hover:bg-[#faf9ff];
+}
+.event-row time {
+  @apply grid w-24 shrink-0 place-items-center border-r border-dashed border-[#cbc6da] py-1 text-sm font-semibold text-primary;
+}
+.event-row strong {
+  @apply block text-xl font-semibold tracking-tight;
+}
+.badge {
+  @apply inline-flex w-fit items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground;
+}
+.badge[data-state="OPEN"] {
+  background: #def7eb;
+  color: #096647;
+}
+.badge[data-state="WAITLIST_OPEN"] {
+  background: #fff1d7;
+  color: #874600;
+}
+@media (max-width: 740px) {
+  .hero {
+    align-items: start;
+    padding-top: 1.6rem;
+    min-height: 265px;
+  }
+  .concert {
+    width: min(85%, 360px);
+  }
+  .event-row {
+    @apply gap-3 pr-3;
+  }
+  .event-row time {
+    @apply w-16;
+  }
+  .event-row strong {
+    @apply text-lg;
+  }
+}
+
+.account {
+  display: grid;
+  min-height: 100svh;
+}
+.account [data-slot="input"],
+.account [data-slot="button"] {
+  height: 3rem;
+  border-radius: 0.65rem;
+}
+.poster {
+  display: none;
+}
+@media (min-width: 900px) {
+  .account {
+    grid-template-columns: 48% 52%;
+    padding: 1.25rem;
+  }
+  .poster {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: #e4deff;
+    border-radius: 1.75rem;
+    color: #372477;
+    overflow: hidden;
+  }
+  .poster-art {
+    position: relative;
+    min-height: 35vw;
+    overflow: hidden;
+  }
+  .poster-art p {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(5rem, 8vw, 10rem);
+    letter-spacing: -0.075em;
+    line-height: 0.91;
+    font-weight: 850;
+    padding: 10%;
+  }
+  .poster-art .concert {
+    width: 128%;
+    right: -8%;
+  }
+  .stub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+    position: relative;
+    background: #d4caff;
+    border-top: 2px dashed #9786e5;
+  }
+  .stub::before,
+  .stub::after {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: -16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+  }
+  .stub::after {
+    left: auto;
+    right: -16px;
+  }
+  .barcode {
+    width: 40%;
+    height: 40px;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 3px,
+      transparent 3px 6px,
+      currentColor 6px 7px,
+      transparent 7px 10px,
+      currentColor 10px 15px,
+      transparent 15px 17px,
+      currentColor 17px 19px,
+      transparent 19px 23px
+    );
+  }
+}

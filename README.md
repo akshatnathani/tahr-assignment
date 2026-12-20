@@ -1,9 +1,11 @@
-# tahr-assignment
+# TAHR
 
 Event registration with limited seats and a first-come, first-served waitlist.
 The NestJS API includes email/password authentication with console OTPs,
 event management, registration, automatic promotion, organizer dashboards
-and personal registration history. The Next.js frontend is a starter page.
+and personal registration history. The Next.js frontend uses Tailwind CSS and locally adapted shadcn/ui components.
+It includes search, event details, registration and waitlist management,
+personal history, event creation, editing and organizer attendee lists.
 
 ## Run locally
 
@@ -17,6 +19,23 @@ npm run migrate -w @tahr/api
 npm run seed -w @tahr/api
 npm run dev:api
 ```
+
+In a second terminal, run `npm run dev:web` from the root and open
+[TAHR](http://localhost:3000). Next.js proxies requests under `/api`
+to `http://127.0.0.1:4000`. Set `API_URL` in the web process if the API
+runs elsewhere. The browser stores the session token in sessionStorage.
+With no active session, the site opens at /login. Choose Create an account
+for /signup. After submitting credentials, enter the six-digit code printed
+in the API terminal on /otp. The events site opens after verification.
+Use Resend code before the five-minute timer runs out to replace the code.
+After expiry, start over with your credentials. Sign out to switch demo accounts.
+
+Event details at `/events/<id>` and organizer dashboards at
+`/events/<id>/dashboard` can be bookmarked. Signing in returns you to the
+requested page. Event lists, registration history, event details and dashboards
+refresh every 15 seconds in a visible tab and on focus. Editing pauses detail
+refresh so an in-progress form keeps its values. The server checks deadlines
+and availability on every booking request.
 
 Open [API health](http://localhost:4000/health). See the [API guide](apps/api/README.md)
 for requests and [design decisions](DECISIONS.md) for the waitlist rules.
@@ -33,6 +52,13 @@ and check Lee's registrations again to see the promotion.
 
 The seed can be rerun without overwriting existing users or resetting the workshop.
 The workshop ID is `00000000-0000-4000-8000-000000000001`.
+
+## Frontend checks
+
+```sh
+npm test -w @tahr/web
+npm run build -w @tahr/web -- --webpack
+```
 
 ## Backend checks
 

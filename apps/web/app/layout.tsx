@@ -1,6 +1,7 @@
+import "./globals.css";
 import type { ReactNode } from "react";
 
-export const metadata = { title: "TAHR Events" };
+export const metadata = { title: "TAHR" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
